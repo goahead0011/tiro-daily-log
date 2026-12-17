@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; manifest-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light dark">
+  <title>하루 기록 뷰어</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">하루 기록</a>
+    <nav class="topnav" aria-label="주 메뉴">
+      <a href="#/" data-nav="list">목록</a>
+      <a href="#/demo" data-nav="demo">예시</a>
+      <a href="#/settings" data-nav="settings">설정</a>
+    </nav>
+  </header>
+  <div id="mode-banner" class="mode-banner" hidden></div>
+  <main id="app" tabindex="-1" aria-live="polite">
+    <noscript><p class="notice error">이 뷰어는 JavaScript가 필요합니다.</p></noscript>
+  </main>
+  <footer class="footer">
+    <p>토큰은 평문으로 저장되지 않고(암호로 암호화하거나 이 탭 메모리에만 둠) api.github.com 으로만 전송됩니다.</p>
+  </footer>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
