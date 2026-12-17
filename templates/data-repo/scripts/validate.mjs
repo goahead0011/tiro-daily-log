@@ -408,15 +408,17 @@ function checkKeepPreserved(base) {
   return null;
 }
 
-// Seed files copied from the template must have __OWNER__ replaced by the real GitHub ID.
+// Seed files copied from the template must have the owner placeholder replaced by the real GitHub ID.
+// The placeholder is assembled at runtime so a blanket find-and-replace over the seed cannot break this check.
+const OWNER_PLACEHOLDER = ['__', 'OWNER', '__'].join('');
 function checkPlaceholders() {
   for (const name of ['AGENTS.md', 'CLAUDE.md', 'GEMINI.md', 'README.md']) {
     const path = join(ROOT, name);
     if (!existsSync(path)) continue;
     const lines = readFileSync(path, 'utf8').replace(/\r\n?/g, '\n').split('\n');
-    const hits = lines.map((l, idx) => (l.includes('__OWNER__') ? idx + 1 : 0)).filter(Boolean);
+    const hits = lines.map((l, idx) => (l.includes(OWNER_PLACEHOLDER) ? idx + 1 : 0)).filter(Boolean);
     if (hits.length) {
-      report(name, `템플릿 자리표시자 __OWNER__가 ${hits.length}곳 남아 있습니다. 실제 GitHub 아이디로 바꾸세요 (치환하지 않은 템플릿은 일부러 이 검사에 실패합니다)`, hits[0]);
+      report(name, `템플릿 자리표시자 ${OWNER_PLACEHOLDER}가 ${hits.length}곳 남아 있습니다. 실제 GitHub 아이디로 바꾸세요 (치환하지 않은 템플릿은 일부러 이 검사에 실패합니다)`, hits[0]);
     }
   }
 }

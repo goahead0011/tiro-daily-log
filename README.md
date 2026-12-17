@@ -54,6 +54,8 @@ templates/data-repo/  비공개 기록 저장소의 초기 파일 (AGENTS.md 규
 | Codex CLI ↔ Tiro MCP (OAuth, 읽기 전용) — `list_notes` 호출 | 성공 |
 | Claude Code CLI ↔ Tiro MCP (OAuth, 읽기 전용) — `list_notes` 호출 | 성공 |
 | claude.ai 클라우드 ↔ Tiro 공식 커넥터 — 채팅에서 `list_notes` 호출 (PC 미경유) | 성공 |
+| Claude 원샷 프롬프트 1·2단계를 Claude Code에 그대로 실행 → 비공개 기록 저장소 생성·검사·push | 성공 (저장소 Actions "Validate logs"도 성공) |
+| 공개 뷰어 GitHub Pages 배포 · 예시 모드 | 성공 |
 | ChatGPT 계정 Tiro 플러그인 (dots용) | 미실행 — ChatGPT 웹 로그인 필요 |
 | Gemini / Antigravity | 이번 범위 제외 |
 | 비공개 Pages 공개범위 | 불가 확인 (Enterprise Cloud 전용) |

@@ -41,7 +41,7 @@
 1. GitHub 플러그인으로 DATA_REPO를 **비공개(private)**로 만든다. 공개로 만들 수밖에 없으면 만들지 말고 멈춘다.
 2. TEMPLATE_REPO의 `templates/data-repo/` 아래 파일을 같은 상대 경로로 DATA_REPO에 복사해
    `init: data repo from template` 커밋 하나로 main에 올린다. 숨김 폴더 `.github/`도 포함한다.
-   복사할 때 파일 안의 자리표시자 `__OWNER__`는 모두 내 GitHub 아이디로 바꾼다.
+   복사할 때 `.md` 파일 안의 자리표시자 `__OWNER__`는 내 GitHub 아이디로 바꾼다.
 3. 플러그인으로 저장소를 만들 수 없으면, 이 링크로 내가 직접 비공개 저장소를 만들게 안내하고 멈춘다:
    https://github.com/new?name=tiro-daily-log-data&visibility=private
 

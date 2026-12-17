@@ -6,7 +6,7 @@
 | 클라우드 실행 수단 | Claude Code **클라우드 예약 작업** (`/schedule`, 구 Routines) — PC가 꺼져도 실행 |
 | Tiro 접근 | claude.ai 계정의 **Tiro 커넥터** (클라우드 작업은 로컬 MCP를 못 씀) |
 | 기록 저장 | 비공개 GitHub 저장소 `<내 아이디>/tiro-daily-log-data` |
-| 상태 | 초안 v0.1 — 1·2단계(점검·저장소 생성) 실행 검증 예정, 3단계(예약 작업) 미실행 |
+| 상태 | v0.2 — 1·2단계(점검·비공개 저장소 생성)는 실제 실행으로 검증됨. 3단계(클라우드 예약 작업)는 claude.ai 계정 Tiro 커넥터 연결 후 실행 예정 |
 
 ## 사람이 먼저 할 일 (1회, 약 3분)
 
@@ -41,7 +41,9 @@ Tiro(녹음 앱)에 쌓이는 내 하루를, PC가 꺼져 있어도 Claude 클�
 [2단계: 비공개 기록 저장소]
 1. DATA_REPO가 없으면 `gh repo create DATA_REPO --private --description "Tiro daily log (private)"`로 만든다. 절대 공개로 만들지 않는다.
 2. 임시 폴더에 TEMPLATE_REPO를 `git clone --depth 1`로 받고, `templates/data-repo/` 안의 모든 파일(숨김 폴더 .github 포함)을
-   DATA_REPO 작업 폴더의 루트로 복사한다. 복사한 파일 안의 자리표시자 `__OWNER__`를 모두 내 GitHub 아이디로 바꾼다.
+   DATA_REPO 작업 폴더의 루트로 복사한다. 복사한 `.md` 파일 안의 자리표시자 `__OWNER__`를 내 GitHub 아이디로 바꾼다.
+   이 PC에 git 작성자 이름·이메일이 없으면 이 저장소에만 `git config user.name <내 아이디>`,
+   `git config user.email <숫자ID>+<내 아이디>@users.noreply.github.com`(숫자ID는 `gh api user --jq .id`)을 설정한다. 전역 설정은 바꾸지 않는다.
    `node scripts/validate.mjs`가 통과하는지 확인한 뒤 `init: data repo from template` 메시지로 커밋하고 main에 push한다.
 3. DATA_REPO가 이미 있으면 아무것도 덮어쓰지 말고, AGENTS.md가 템플릿과 같은지만 비교해서 차이를 보고한다.
 4. `gh repo view DATA_REPO --json visibility`로 PRIVATE인지 다시 확인한다.
@@ -86,3 +88,5 @@ https://github.com/settings/personal-access-tokens/new?name=tiro-daily-log-viewe
 |---|---|---|
 | 2026-12-18 | Claude Code CLI ↔ Tiro MCP (`claude mcp add` + OAuth 읽기 전용) `list_notes` 호출 | 성공 (노트 1개 확인) |
 | 2026-12-18 | claude.ai(클라우드) ↔ Tiro 공식 커넥터, 채팅에서 `list_notes` 호출 | 성공 — 단, PEAKON 계정에 연결됨. Claude Code 계정(leechh0948)의 claude.ai에는 아직 미연결 |
+| 2026-12-18 | 원샷 프롬프트 1·2단계를 Claude Code(`claude -p`)에 그대로 실행 (3단계는 표로만 출력하도록 감쌈) | 성공 — `goahead0011/tiro-daily-log-data` 비공개 생성, 검사 통과, push, 저장소 Actions "Validate logs" 성공. 1-3단계에서 claude.ai 계정 커넥터 없음을 정확히 감지 |
+| 2026-12-18 | 위 실행에서 나온 개선 2건 반영 (v0.2) | `__OWNER__`는 `.md` 파일에서만 치환, git 작성자 정보가 없으면 저장소 한정 noreply 주소 설정 |
