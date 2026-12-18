@@ -4,7 +4,7 @@
 
 이 저장소는 그 구조를 각 AI에게 **프롬프트 한 번**으로 만들게 하는 공유용 템플릿입니다. 개인 데이터는 들어 있지 않습니다.
 
-> **현재 상태(2026-12-18)**: Tiro 연결, 비공개 기록 저장소 만들기, 뷰어 배포까지 검증했습니다. 각 AI의 클라우드 예약 실행이 노트를 읽어 실제로 기록을 쓰는 단계는 아직 검증하지 않았습니다. 프롬프트는 초안이며 검증할 때마다 갱신합니다.
+> **현재 상태(2026-12-18)**: Claude는 **아티팩트 방식**(claude.ai에 로그인한 나만 보는 페이지)을 기본으로 바꿨고, 게시와 페이지 안 Tiro 확인까지 검증했습니다. GitHub 저장소·뷰어 방식은 Tiro 연결, 비공개 기록 저장소 만들기, 뷰어 배포까지 검증했고, 예약 실행이 실제로 기록을 쓰는 단계는 아직입니다. Gemini는 이번 작업 범위에서 뺐습니다. 프롬프트는 검증할 때마다 갱신합니다.
 
 - 뷰어: <https://goahead0011.github.io/tiro-daily-log/> (데이터 없음, 예시 보기 가능)
 - 프롬프트: [`prompts/claude.md`](prompts/claude.md) · [`prompts/gpt-dots.md`](prompts/gpt-dots.md) · [`prompts/gemini.md`](prompts/gemini.md)
@@ -15,7 +15,7 @@
 휴대폰 Tiro 녹음
    └─► Tiro 클라우드 (전사·요약)
           └─► (MCP 또는 REST API) AI 에이전트의 클라우드 예약 실행, 매일 12:30 · 18:30 · 23:30 (Asia/Seoul)
-                 · Claude  : Claude Code 클라우드 예약 작업 + claude.ai Tiro 커넥터
+                 · Claude  : (기본) 예약 없이 Claude Code가 "나만 보기" 아티팩트로 게시·갱신 — 아래 표 참고 / (보관) 클라우드 예약 작업 + claude.ai Tiro 커넥터
                  · GPT     : dots 반복 작업 + ChatGPT Tiro 플러그인 + Codex 클라우드 작업(저장)
                  · Gemini  : Antigravity 원격 에이전트 /automation
                         └─► 비공개 저장소 <내 아이디>/tiro-daily-log-data
@@ -30,7 +30,9 @@
 | 방법 | 비용·조건 | 비공개 수준 | 이 저장소의 선택 |
 |---|---|---|---|
 | GitHub Pages 비공개 공개범위 | GitHub Enterprise Cloud 필요 | 강함 | 불가 (개인 계정은 Free/Pro) |
-| **공개 뷰어 + 비공개 데이터 저장소 + 읽기 전용 토큰** | 무료 | 데이터는 GitHub 인증 뒤에만 있음 | **채택** |
+| **Claude 아티팩트 (Only you)** | Claude Pro 이상 구독에 포함 | claude.ai 로그인한 나만 열림, 페이지가 Tiro를 직접 읽음 | **Claude 기본** ([`prompts/claude.md`](prompts/claude.md) 방법 A) |
+| ChatGPT Sites (Just me) | ChatGPT Plus·Pro | ChatGPT 로그인한 나만 열림. 개인 계정은 사이트 안에서 Tiro 플러그인 호출 불가 | GPT 후보 (미검증) |
+| 공개 뷰어 + 비공개 데이터 저장소 + 읽기 전용 토큰 | 무료 | 데이터는 GitHub 인증 뒤에만 있음 | 여러 AI 공통 저장소용 |
 | 비공개 저장소를 GitHub 앱·웹에서 바로 보기 | 무료, 설치 없음 | 강함 | 함께 사용 (데이터 저장소 README에 최근 기록 목록) |
 | Cloudflare Pages + Cloudflare Access | 무료(50명), 가입 시 결제수단 등록 필요 | 강함, 이메일 로그인 | 다음 단계 후보 |
 
@@ -57,7 +59,9 @@ templates/data-repo/  비공개 기록 저장소의 초기 파일 (AGENTS.md 규
 |---|---|
 | Codex CLI ↔ Tiro MCP (OAuth, 읽기 전용) — `list_notes` 호출 | 성공 |
 | Claude Code CLI ↔ Tiro MCP (OAuth, 읽기 전용) — `list_notes` 호출 | 성공 |
-| claude.ai 클라우드 ↔ Tiro 공식 커넥터 — 채팅에서 `list_notes` 호출 (PC 미경유) | 성공 — PEAKON 계정. Claude Code가 쓰는 계정에는 아직 Tiro 커넥터 없음 |
+| claude.ai 클라우드 ↔ Tiro 공식 커넥터 — 채팅에서 `list_notes` 호출 (PC 미경유) | 성공 — PEAKON 계정 |
+| Claude Code(PEAKON, `claude-opus-5-5` · `xhigh`, 대화형)로 "Tiro 하루 기록" 아티팩트 게시 | 성공 — 나만 보기, 1일·노트 1개(Tiro 자동 안내 노트). `claude -p`로는 게시 불가 |
+| 아티팩트 페이지가 claude.ai Tiro로 `list_notes` 호출 | 성공 (사람이 브라우저로 열어 확인). 메모 저장 유지는 미검증 |
 | Claude 원샷 프롬프트 저장소 단계를 `claude -p`로 감싼 테스트 실행 → 비공개 기록 저장소 생성·검사·push | 성공 (저장소 Actions "Validate logs"도 성공). 예약 작업 단계는 실행하지 않음 |
 | 공개 뷰어 GitHub Pages 배포 · 예시 모드 | 성공 |
 | ChatGPT 계정(PEAKON) Tiro 플러그인 — 설치 후 데스크톱 앱 대화에서 `@Tiro`로 `list_notes` 호출 | 성공 (dot은 아직 없어 dot 경유 호출은 미검증) |
